@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5
+
+### Security
+
+- fix a vulnerability that allowed attackers to craft URLs that matched the configured URL, but referred to their domain, by making use of the userdata component
+  - many thanks to [kta1kri](https://github.com/kta1kri) for the report!
+
 ## 0.4
 
 ### Added
