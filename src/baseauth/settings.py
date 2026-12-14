@@ -203,7 +203,13 @@ for backend in AUTH_BACKENDS_TO_USE:
 # CAS
 MAMA_CAS_SERVICES = [
     {
-        'SERVICE': rf'^http[s]?://{re.escape(urlparse(SITE_URL).hostname)}',
+        # ! DO NOT REMOVE THE ($|/) ANCHOR !
+        # Without it, URLs such as
+        #   https://site-url-hostname@attacker-domain
+        # would be accepted, in which case our host name would be the userinfo
+        # and attacker-domain is the domain the URL actually refers to.
+        # See also: https://nhimg.org/glossary/url-userinfo/
+        'SERVICE': rf'^http[s]?://{re.escape(urlparse(SITE_URL).hostname)}($|/)',
         'CALLBACKS': ['core.utils.get_attributes'],
         'LOGOUT_ALLOW': True,
         # 'LOGOUT_URL': '',
